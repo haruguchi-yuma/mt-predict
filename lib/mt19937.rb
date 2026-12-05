@@ -1,0 +1,37 @@
+module MT19937
+  module_function
+
+  def temper(y)
+    y = y ^ (y >> 11)
+    y = y ^ ((y << 7) & 0x9d2c5680)
+    y = y ^ ((y << 15) & 0xefc60000)
+    y = y ^ (y >> 18)
+  end
+
+  def untemper(z)
+    z = unshift_right_xor(z, 18)
+    z = unshift_left_xor(z, 15, 0xefc60000)
+    z = unshift_left_xor(z, 7, 0x9d2c5680)
+    z = unshift_right_xor(z, 11)
+  end
+
+  def unshift_right_xor(z, shift)
+    r = 0
+
+    (32 / shift.to_f).ceil.times do
+      r = z ^ (r >> shift)
+    end
+
+    r
+  end
+
+  def unshift_left_xor(z, shift, mask)
+    r = 0
+
+    (32 / shift.to_f).ceil.times do
+      r = (z ^ ((r << shift) & mask))
+    end
+
+    r
+  end
+end
