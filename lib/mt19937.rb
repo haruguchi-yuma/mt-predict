@@ -1,4 +1,6 @@
 module MT19937
+  W = 32 # ワードサイズ
+
   module_function
 
   def temper(y)
@@ -18,7 +20,7 @@ module MT19937
   def unshift_right_xor(z, shift)
     r = 0
 
-    (32 / shift.to_f).ceil.times do
+    W.ceildiv(shift).times do
       r = z ^ (r >> shift)
     end
 
@@ -28,7 +30,7 @@ module MT19937
   def unshift_left_xor(z, shift, mask)
     r = 0
 
-    (32 / shift.to_f).ceil.times do
+    W.ceildiv(shift).times do
       r = (z ^ ((r << shift) & mask))
     end
 
