@@ -9,6 +9,6 @@ MT19937.twist(state)
 
 5.times do |i|
   predicted = MT19937.temper(state[i])
-  actual    = SecureRandom.random_number(2**32)
+  actual = SecureRandom.random_number(2**32)
   puts "予測: #{predicted} / 実際: #{actual} #{predicted == actual ? '✅' : '❌'}"
 end
