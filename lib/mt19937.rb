@@ -1,5 +1,8 @@
 module MT19937
   W = 32 # ワードサイズ
+  N = 624
+  M = 397
+  A = 0x9908b0df
 
   module_function
 
@@ -15,6 +18,17 @@ module MT19937
     z = unshift_left_xor(z, 15, 0xefc60000)
     z = unshift_left_xor(z, 7, 0x9d2c5680)
     z = unshift_right_xor(z, 11)
+  end
+
+  def twist(state)
+    N.times do |i|
+      y = (state[i] & 0x80000000) | (state[(i + 1) % N] & 0x7fffffff)
+      x = (y >> 1) ^ state[(i + M) % N]
+      x ^= A if y.odd?
+      state[i] = x
+    end
+
+    state
   end
 
   def unshift_right_xor(z, shift)
